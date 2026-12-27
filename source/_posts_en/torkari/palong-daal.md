@@ -7,7 +7,7 @@ title: Palong Dal
 subtitle: A recipe for palong dal made with moong, masoor, and chana lentils
 excerpt: A recipe for palong dal made with moong, masoor, and chana lentils
 metaImage: "/assets/images/recipes/palong-daal.jpg"
-date: "2026-12-27"
+date: "2026-12-26"
 categories: ["Lentils", "Vegetarian"]
 servings: 4
 prepMinutes: 45

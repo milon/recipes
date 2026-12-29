@@ -12,7 +12,10 @@
         $prepTimeLabel = $page->formatPrepTime();
         $leadWebpSrcset = responsive_image_srcset($leadImage);
         $leadDimensions = local_image_dimensions($leadImage);
+        $relatedPosts = related_recipes($page, ($page->locale ?? 'bn') === 'en' ? $posts_en : $posts, 3);
     @endphp
+
+    <script type="application/ld+json">{!! recipe_json_ld($page, $recipe, $leadImage) !!}</script>
 
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
@@ -113,6 +116,17 @@
                     @include('_partials.post_pagination')
                 </div>
             </div>
+
+            @if ($relatedPosts)
+                <section class="related-recipes" aria-labelledby="related-recipes-heading">
+                    <h2 id="related-recipes-heading" class="related-recipes-title">{{ $page->t('recipe.related') }}</h2>
+                    <div class="recipe-grid recipe-grid--related">
+                        @foreach ($relatedPosts as $relatedPost)
+                            @include('_partials.recipe_card', ['post' => $relatedPost])
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </main>
     </article>
 

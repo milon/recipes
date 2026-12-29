@@ -28,18 +28,24 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="{{ $page->localizedSiteName() }}{{ $page->title ? ' | ' . $page->title : '' }}">
         <meta itemprop="description" content="{{ $page->description ?? $page->excerpt ?? $page->localizedSiteDescription() }}">
+        @php
+            $socialImage = $page->metaImage ?? $page->image ?? $page->randomBackground();
+            $socialImageUrl = str_starts_with($socialImage, 'http')
+                ? $socialImage
+                : rightTrimPath($page->baseUrl) . $socialImage;
+        @endphp
         <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ $page->localizedSiteName() }}{{ $page->title ? ' | ' . $page->title : '' }}">
         <meta name="twitter:description" content="{{ $page->description ?? $page->excerpt ?? $page->localizedSiteDescription() }}">
-        <meta name="twitter:image" content="{{ $page->metaImage ?? $page->image ?? $page->randomBackground() }}" />
+        <meta name="twitter:image" content="{{ $socialImageUrl }}" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="{{ $page->getUrl() }}">
         <meta property="og:title" content="{{ $page->title ?  $page->title . ' | ' : '' }}{{ $page->localizedSiteName() }}">
         <meta property="og:description" content="{{ $page->description ?? $page->excerpt ?? $page->localizedSiteDescription() }}">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="{{ $page->metaImage ?? $page->image ?? $page->randomBackground() }}" />
+        <meta property="og:image" content="{{ $socialImageUrl }}" />
         <meta property="og:locale" content="{{ $page->locale === 'en' ? 'en_US' : 'bn_BD' }}">
         @if ($page->hasTranslation())
             <meta property="og:locale:alternate" content="{{ $page->locale === 'en' ? 'bn_BD' : 'en_US' }}">

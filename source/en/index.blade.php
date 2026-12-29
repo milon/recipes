@@ -34,6 +34,18 @@ pagination:
         <p class="recipe-section-note">{{ $page->t('home.note') }}</p>
     </div>
 
+    @php $topCategories = top_categories($posts_en, 10); @endphp
+    @if ($topCategories)
+        <nav class="category-chips" aria-label="{{ $page->t('home.browse_categories') }}">
+            @foreach ($topCategories as $cat)
+                <a class="category-chip" href="{{ $page->getCategoryUrl($cat['name']) }}">
+                    <span>{{ $cat['name'] }}</span>
+                    <span class="category-chip-count">{{ $page->translateNumber($cat['count']) }}</span>
+                </a>
+            @endforeach
+        </nav>
+    @endif
+
     <div class="recipe-grid">
         @foreach ($pagination->items as $post)
             @include('_partials.recipe_card', ['post' => $post])

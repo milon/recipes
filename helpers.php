@@ -385,3 +385,158 @@ if (!function_exists('vite_asset')) {
         return $buildDir . '/' . ltrim($path, '/');
     }
 }
+
+if (!function_exists('recipe_json_ld')) {
+    /**
+     * Build Schema.org Recipe JSON-LD for a recipe page.
+     */
+    function recipe_json_ld($page, array $recipe, string $leadImage): string
+    {
+        $baseUrl = rightTrimPath((string) $page->baseUrl);
+        $imageUrl = str_starts_with($leadImage, 'http') ? $leadImage : $baseUrl . $leadImage;
+
+        $ingredients = [];
+        if (!empty($recipe['ingredients']) && preg_match_all('/<li\b[^>]*>(.*?)<\/li>/s', $recipe['ingredients'], $matches)) {
+            foreach ($matches[1] as $item) {
+                $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($item), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+                if ($text !== '') {
+                    $ingredients[] = $text;
+                }
+            }
+        }
+
+        $instructions = [];
+        if (!empty($recipe['method']) && preg_match_all('/<p\b[^>]*>(.*?)<\/p>/s', $recipe['method'], $matches)) {
+            foreach ($matches[1] as $step) {
+                $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($step), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+                if ($text !== '') {
+                    $instructions[] = [
+                        '@type' => 'HowToStep',
+                        'text' => $text,
+                    ];
+                }
+            }
+        }
+
+        $categories = array_values(array_filter(is_iterable($page->categories ?? null) ? iterator_to_array($page->categories) : []));
+        $description = $page->excerpt ?? $page->subtitle ?? trim(strip_tags($recipe['intro'] ?? ''));
+
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Recipe',
+            'name' => (string) $page->title,
+            'description' => (string) $description,
+            'image' => [$imageUrl],
+            'author' => [
+                '@type' => 'Person',
+                'name' => $page->t('site.author'),
+            ],
+            'datePublished' => date('Y-m-d', strtotime((string) $page->date)),
+            'url' => $page->getUrl(),
+            'inLanguage' => ($page->locale ?? 'bn') === 'en' ? 'en' : 'bn',
+        ];
+
+        if ($categories !== []) {
+            $data['recipeCategory'] = $categories[0];
+            $data['keywords'] = implode(', ', $categories);
+        }
+
+        if ($servings = $page->formatServings()) {
+            $data['recipeYield'] = $servings;
+        }
+
+        $prepMinutes = (int) ($page->prepMinutes ?? 0);
+        if ($prepMinutes > 0) {
+            $data['totalTime'] = "PT{$prepMinutes}M";
+        }
+
+        if ($ingredients !== []) {
+            $data['recipeIngredient'] = $ingredients;
+        }
+
+        if ($instructions !== []) {
+            $data['recipeInstructions'] = $instructions;
+        }
+
+        return (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    }
+}
+
+if (!function_exists('related_recipes')) {
+    /**
+     * Pick up to $limit related recipes from the same collection by shared categories.
+     */
+    function related_recipes($page, $collection, int $limit = 3): array
+    {
+        $currentCategories = is_iterable($page->categories ?? null)
+            ? array_values(iterator_to_array($page->categories))
+            : [];
+
+        if ($currentCategories === [] || !$collection) {
+            return [];
+        }
+
+        $currentFilename = $page->getFilename();
+        $scored = [];
+
+        foreach ($collection as $candidate) {
+            if ($candidate->getFilename() === $currentFilename) {
+                continue;
+            }
+
+            $candidateCategories = is_iterable($candidate->categories ?? null)
+                ? array_values(iterator_to_array($candidate->categories))
+                : [];
+
+            $overlap = count(array_intersect($currentCategories, $candidateCategories));
+            if ($overlap > 0) {
+                $scored[] = [
+                    'post' => $candidate,
+                    'score' => $overlap,
+                    'date' => strtotime((string) ($candidate->date ?? '')) ?: 0,
+                ];
+            }
+        }
+
+        usort($scored, fn (array $a, array $b) => ($b['score'] <=> $a['score']) ?: ($b['date'] <=> $a['date']));
+
+        return array_map(fn (array $item) => $item['post'], array_slice($scored, 0, $limit));
+    }
+}
+
+if (!function_exists('top_categories')) {
+    /**
+     * Return the most common categories in a collection, sorted by recipe count.
+     *
+     * @return array<int, array{name: string, count: int}>
+     */
+    function top_categories($collection, int $limit = 10): array
+    {
+        if (!$collection) {
+            return [];
+        }
+
+        $counts = [];
+        foreach ($collection as $post) {
+            $categories = is_iterable($post->categories ?? null)
+                ? iterator_to_array($post->categories)
+                : [];
+
+            foreach ($categories as $category) {
+                $name = trim((string) $category);
+                if ($name !== '') {
+                    $counts[$name] = ($counts[$name] ?? 0) + 1;
+                }
+            }
+        }
+
+        arsort($counts);
+
+        $result = [];
+        foreach (array_slice($counts, 0, $limit, true) as $name => $count) {
+            $result[] = ['name' => $name, 'count' => $count];
+        }
+
+        return $result;
+    }
+}

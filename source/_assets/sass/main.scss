@@ -1839,6 +1839,50 @@ body.search-modal-open {
     }
 }
 
+.category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0 0 2rem;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.88rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+
+    &:hover,
+    &:focus {
+        border-color: var(--accent);
+        color: var(--accent-dark);
+        text-decoration: none;
+    }
+}
+
+.category-chip-count {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.related-recipes {
+    margin-top: 3rem;
+}
+
+.related-recipes-title {
+    margin: 0 0 1.4rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.25;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

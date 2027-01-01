@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="bn" data-search-index="/index.json">
     <head>
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var theme = stored === 'light' || stored === 'dark'
+                        ? stored
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (error) {}
+            })();
+        </script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -16,18 +27,18 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="সহজ রেসিপি | জার্মান ডেজার্ট: কাইজারস্মার্ন (Kaiserschmarrn)">
         <meta itemprop="description" content="সুস্বাদু জার্মান ডেজার্ট কাইজারস্মার্ন তৈরির রেসিপি">
-        <!-- Twitter -->
+                <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="সহজ রেসিপি | জার্মান ডেজার্ট: কাইজারস্মার্ন (Kaiserschmarrn)">
         <meta name="twitter:description" content="সুস্বাদু জার্মান ডেজার্ট কাইজারস্মার্ন তৈরির রেসিপি">
-        <meta name="twitter:image" content="/assets/images/recipes/kaiserschmarrn.jpg" />
+        <meta name="twitter:image" content="https://recipes.milon.im/assets/images/recipes/kaiserschmarrn.jpg" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="https://recipes.milon.im/recipe/kaiserschmarrn">
         <meta property="og:title" content="জার্মান ডেজার্ট: কাইজারস্মার্ন (Kaiserschmarrn) | সহজ রেসিপি">
         <meta property="og:description" content="সুস্বাদু জার্মান ডেজার্ট কাইজারস্মার্ন তৈরির রেসিপি">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="/assets/images/recipes/kaiserschmarrn.jpg" />
+        <meta property="og:image" content="https://recipes.milon.im/assets/images/recipes/kaiserschmarrn.jpg" />
         <meta property="og:locale" content="bn_BD">
                     <meta property="og:locale:alternate" content="en_US">
                 
@@ -43,7 +54,7 @@
                     imagesizes="(min-width: 1200px) 1110px, calc(100vw - 30px)"
                                 fetchpriority="high"
             >
-                <link rel="stylesheet" href="/assets/build/css/main-DQtJmRJ7.css">
+                <link rel="stylesheet" href="/assets/build/css/main-D1DLdIDE.css">
     </head>
     <body x-data="search()" @keydown.window.escape="closeModal()">
         <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -93,8 +104,30 @@
         </svg>
             <span class="search-open-label d-none d-lg-inline ml-1">খুঁজুন</span>
 </button>
+            <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
             <button class="navbar-toggler" type="button" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="নেভিগেশন মেনু খুলুন">
-                <span>মেনু</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm"  aria-hidden="true"  >
             <path d="M4 6h16" />
             <path d="M4 12h16" />
@@ -113,6 +146,31 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/contact">যোগাযোগ</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
                 </li>
                 <li class="nav-item d-none d-lg-flex align-items-center">
                     <a
@@ -155,6 +213,8 @@
 </nav>
 
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"জার্মান ডেজার্ট: কাইজারস্মার্ন (Kaiserschmarrn)","description":"সুস্বাদু জার্মান ডেজার্ট কাইজারস্মার্ন তৈরির রেসিপি","image":["https://recipes.milon.im/assets/images/recipes/kaiserschmarrn.jpg"],"author":{"@type":"Person","name":"মিলন"},"datePublished":"2020-12-25","url":"https://recipes.milon.im/recipe/kaiserschmarrn","inLanguage":"bn","recipeCategory":"ডেজার্ট","keywords":"ডেজার্ট, জার্মান","recipeYield":"৩ জন","totalTime":"PT25M","recipeIngredient":["ময়দা (১.৫ কাপ)","বাটার (১ টেবিল চামচ)","ডিম (২ টা)","দুধ (১ কাপ)","চিনি (২ টেবিল চামচ)","বেকিং পাউডার (১/২ চা চামচ)","ভ্যানিলা এসেন্স (১/২ চা চামচ)","আইসিং সুগার (১ টেবিল চামচ)"],"recipeInstructions":[{"@type":"HowToStep","text":"প্রথমেই বাটার গলিয়ে নিন। একটি পাত্রে গলানো বাটারসহ, আইসিং সুগার ছাড়া বাকি সব উপকরণ ভালভাবে মিশিয়ে মোটামুটি পাতলা একটা ব্যাটার তৈরি করে নিতে হবে। এবারে একটা প্যান খুব ভালভাবে গরম করে তাতে সম্পূর্ণ ব্যাটার ঢেলে মাঝারি আঁচে রান্না করতে হবে। ব্যাটারের গায়ে বুদবুদ উঠলে এবং উপরে আর কোন কাঁচা ব্যাটার দেখা না গেলে এটা উল্টে দিতে হবে। ২-৩ মিনিট পরে খুনতি দিয়ে সম্পূর্ণ প্যানকেকটিকে টুকরো টুকরো করে কেটে নিতে হবে।"},{"@type":"HowToStep","text":"এবারে একটা প্লেটে নিয়ে তার উপরে গরম অবস্থাতেই কিছুটা আইসিং সুগার ছড়িয়ে দিয়ে স্ট্রবেরি বা রাস্পবেরি জ্যামসহ গরম গরম পরিবেশন করুন।"}]}</script>
+
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
             <nav class="recipe-breadcrumb" aria-label="ব্রেডক্রাম্ব">
@@ -312,14 +372,14 @@
     </nav>
                 </div>
             </div>
-        </main>
+
+                    </main>
     </article>
 
     <footer class="site-footer">
     <div class="container">
         <div class="site-footer-inner">
             <div class="site-footer-brand">
-                <p class="editorial-kicker">রান্না হোক সহজ</p>
                 <p class="site-footer-title">সহজ রেসিপি</p>
                 <p class="site-footer-description">রান্না করা খুব কঠিন কোন কাজ না, আমি যেহেতু পারছি, পারবেন আপনিও...</p>
             </div>
@@ -350,7 +410,7 @@
                         </li>
                                     </ul>
                 <p class="copyright">
-                    কপিরাইট © সহজ রেসিপি, ২০২৬
+                    কপিরাইট © সহজ রেসিপি, ২০২৭
                 </p>
             </div>
         </div>
@@ -460,6 +520,6 @@
         </div>
     </div>
 </div>
-        <script src="/assets/build/js/main-8HawI-Wc.js" type="module"></script>
+        <script src="/assets/build/js/main-DeiX4Exy.js" type="module"></script>
     </body>
 </html>

@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="bn" data-search-index="/index.json">
     <head>
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var theme = stored === 'light' || stored === 'dark'
+                        ? stored
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (error) {}
+            })();
+        </script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -16,18 +27,18 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="সহজ রেসিপি | খুদের ভাত/বউয়া ভাত">
         <meta itemprop="description" content="গ্রাম বাংলার ঐতিহ্যবাহী খুদের ভাত/বউয়া ভাতের রেসিপি">
-        <!-- Twitter -->
+                <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="সহজ রেসিপি | খুদের ভাত/বউয়া ভাত">
         <meta name="twitter:description" content="গ্রাম বাংলার ঐতিহ্যবাহী খুদের ভাত/বউয়া ভাতের রেসিপি">
-        <meta name="twitter:image" content="/assets/images/recipes/khuder-vaat-bouya.jpg" />
+        <meta name="twitter:image" content="https://recipes.milon.im/assets/images/recipes/khuder-vaat-bouya.jpg" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="https://recipes.milon.im/recipe/khuder-vaat-bouya">
         <meta property="og:title" content="খুদের ভাত/বউয়া ভাত | সহজ রেসিপি">
         <meta property="og:description" content="গ্রাম বাংলার ঐতিহ্যবাহী খুদের ভাত/বউয়া ভাতের রেসিপি">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="/assets/images/recipes/khuder-vaat-bouya.jpg" />
+        <meta property="og:image" content="https://recipes.milon.im/assets/images/recipes/khuder-vaat-bouya.jpg" />
         <meta property="og:locale" content="bn_BD">
                     <meta property="og:locale:alternate" content="en_US">
                 
@@ -43,7 +54,7 @@
                     imagesizes="(min-width: 1200px) 1110px, calc(100vw - 30px)"
                                 fetchpriority="high"
             >
-                <link rel="stylesheet" href="/assets/build/css/main-DQtJmRJ7.css">
+                <link rel="stylesheet" href="/assets/build/css/main-D1DLdIDE.css">
     </head>
     <body x-data="search()" @keydown.window.escape="closeModal()">
         <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -93,8 +104,30 @@
         </svg>
             <span class="search-open-label d-none d-lg-inline ml-1">খুঁজুন</span>
 </button>
+            <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
             <button class="navbar-toggler" type="button" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="নেভিগেশন মেনু খুলুন">
-                <span>মেনু</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm"  aria-hidden="true"  >
             <path d="M4 6h16" />
             <path d="M4 12h16" />
@@ -113,6 +146,31 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/contact">যোগাযোগ</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
                 </li>
                 <li class="nav-item d-none d-lg-flex align-items-center">
                     <a
@@ -155,6 +213,8 @@
 </nav>
 
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"খুদের ভাত/বউয়া ভাত","description":"গ্রাম বাংলার ঐতিহ্যবাহী খুদের ভাত/বউয়া ভাতের রেসিপি","image":["https://recipes.milon.im/assets/images/recipes/khuder-vaat-bouya.jpg"],"author":{"@type":"Person","name":"মিলন"},"datePublished":"2021-01-10","url":"https://recipes.milon.im/recipe/khuder-vaat-bouya","inLanguage":"bn","recipeCategory":"বউয়া ভাত","keywords":"বউয়া ভাত, খুদের ভাত","recipeYield":"৩ জন","totalTime":"PT30M","recipeIngredient":["ভাঙ্গা পোলাও/বাসমতি চাল (১ কাপ)","পেয়াজ (বড় সাইজের ১ টা)","তেল (১ টেবিল চামচ)","এলাচ (২ টা)","দারুচিনি (২ টুকরা)","লবঙ্গ (২ টা)","তেজপাতা (১ টা)","লবন (স্বাদমতো)","কাঁচামরিচ (৫-৬ টি)"],"recipeInstructions":[{"@type":"HowToStep","text":"প্রথমেই ভাঙ্গা চাল বা খুদ খুব ভালো করে ধুয়ে পানি ঝরিয়ে নিন।"},{"@type":"HowToStep","text":"একটা কড়াইয়ে তেল গরম করে তাতে ১ টা পেয়াজ কুচি আর মশলাগুলো ছেড়ে দিন। পেয়াজ একটু নরম হয়ে আসলে তাতে ধুয়ে রাখা খুদ ঢেলে দিন। এবার অল্প আচে চাল ভাজতে থাকুন। কিছুক্ষনের মধ্যেই খুদ ভাজা হয়ে যাবে। অন্য একটি পাত্রে পানি গরম করে তৈরি রাখুন। খুদ ভাজা হয়ে এলে খুব সুন্দর একটি গন্ধ বের হবে। এবারে আপনাকে পানি দিতে হবে। নিয়ম হচ্ছে ১ কাপ খুদের জন্য ৩ কাপ পানি দিতে হয়।"},{"@type":"HowToStep","text":"এবার পানি শুকিয়ে এলে চুলার আচ একদম কমিয়ে দিন আর উপরে ৫-৬টা আস্ত কাঁচামরিচ ছড়িয়ে দিন। এবারে উপরের বউয়া নিচে এনে, নিচের বউয়া উপরে দিয়ে ১০ মিনিটের জন্য খুব অল্প আচে চুলার উপরে রেখে দিন। একে দমে দেয়া বলে। এই ১০ মিনিটে ৩-৪ বার বউয়া ওলোট-পালোট করে উপরেরগুলো নিচে আর নিচেরগুলো উপরে তুলে দিন। ব্যস তৈরি হয়ে গেল মজাদার খুদের ভাত বা বউয়া ভাত।"},{"@type":"HowToStep","text":"এবারে কয়েক পদের ভর্তা আর ডিম ভাজি সহযোগে গরম গরম পরিবেশন করুন।"}]}</script>
+
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
             <nav class="recipe-breadcrumb" aria-label="ব্রেডক্রাম্ব">
@@ -315,14 +375,14 @@
     </nav>
                 </div>
             </div>
-        </main>
+
+                    </main>
     </article>
 
     <footer class="site-footer">
     <div class="container">
         <div class="site-footer-inner">
             <div class="site-footer-brand">
-                <p class="editorial-kicker">রান্না হোক সহজ</p>
                 <p class="site-footer-title">সহজ রেসিপি</p>
                 <p class="site-footer-description">রান্না করা খুব কঠিন কোন কাজ না, আমি যেহেতু পারছি, পারবেন আপনিও...</p>
             </div>
@@ -353,7 +413,7 @@
                         </li>
                                     </ul>
                 <p class="copyright">
-                    কপিরাইট © সহজ রেসিপি, ২০২৬
+                    কপিরাইট © সহজ রেসিপি, ২০২৭
                 </p>
             </div>
         </div>
@@ -463,6 +523,6 @@
         </div>
     </div>
 </div>
-        <script src="/assets/build/js/main-8HawI-Wc.js" type="module"></script>
+        <script src="/assets/build/js/main-DeiX4Exy.js" type="module"></script>
     </body>
 </html>

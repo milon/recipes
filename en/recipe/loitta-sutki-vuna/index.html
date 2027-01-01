@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-search-index="/en/index.json">
     <head>
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var theme = stored === 'light' || stored === 'dark'
+                        ? stored
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (error) {}
+            })();
+        </script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -16,18 +27,18 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="Easy Recipes | Loitta Dried Fish Bhuna">
         <meta itemprop="description" content="A tasty loitta dried fish bhuna recipe">
-        <!-- Twitter -->
+                <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Easy Recipes | Loitta Dried Fish Bhuna">
         <meta name="twitter:description" content="A tasty loitta dried fish bhuna recipe">
-        <meta name="twitter:image" content="/assets/images/recipes/loitta-sutki-vuna.jpg" />
+        <meta name="twitter:image" content="https://recipes.milon.im/assets/images/recipes/loitta-sutki-vuna.jpg" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="https://recipes.milon.im/en/recipe/loitta-sutki-vuna">
         <meta property="og:title" content="Loitta Dried Fish Bhuna | Easy Recipes">
         <meta property="og:description" content="A tasty loitta dried fish bhuna recipe">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="/assets/images/recipes/loitta-sutki-vuna.jpg" />
+        <meta property="og:image" content="https://recipes.milon.im/assets/images/recipes/loitta-sutki-vuna.jpg" />
         <meta property="og:locale" content="en_US">
                     <meta property="og:locale:alternate" content="bn_BD">
                 
@@ -43,7 +54,7 @@
                     imagesizes="(min-width: 1200px) 1110px, calc(100vw - 30px)"
                                 fetchpriority="high"
             >
-                <link rel="stylesheet" href="/assets/build/css/main-DQtJmRJ7.css">
+                <link rel="stylesheet" href="/assets/build/css/main-D1DLdIDE.css">
     </head>
     <body x-data="search()" @keydown.window.escape="closeModal()">
         <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -93,8 +104,30 @@
         </svg>
             <span class="search-open-label d-none d-lg-inline ml-1">Search</span>
 </button>
+            <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="Use dark theme"
+    data-label-light="Use light theme"
+    aria-label="Use dark theme"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
             <button class="navbar-toggler" type="button" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Open navigation menu">
-                <span>Menu</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm"  aria-hidden="true"  >
             <path d="M4 6h16" />
             <path d="M4 12h16" />
@@ -113,6 +146,31 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/en/contact">Contact</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="Use dark theme"
+    data-label-light="Use light theme"
+    aria-label="Use dark theme"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
                 </li>
                 <li class="nav-item d-none d-lg-flex align-items-center">
                     <a
@@ -155,6 +213,8 @@
 </nav>
 
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Loitta Dried Fish Bhuna","description":"A tasty loitta dried fish bhuna recipe","image":["https://recipes.milon.im/assets/images/recipes/loitta-sutki-vuna.jpg"],"author":{"@type":"Person","name":"Milon"},"datePublished":"2025-08-08","url":"https://recipes.milon.im/en/recipe/loitta-sutki-vuna","inLanguage":"en","recipeCategory":"Dried Fish","keywords":"Dried Fish, Bhuna","recipeYield":"Serves 4","totalTime":"PT30M","recipeIngredient":["Loitta dried fish (250 grams)","Garlic (4–5 cloves)","Diced onion (1 cup)","Dried chilies (2–3)","Turmeric powder (1 teaspoon)","Chili powder (1 teaspoon)","Green chilies (2–3)","Salt (to taste)","Oil (2 tablespoons)"],"recipeInstructions":[{"@type":"HowToStep","text":"First, remove the tails and scales from the dried fish and cut it into small pieces. Rinse well and soak in water for half an hour."},{"@type":"HowToStep","text":"Heat oil in a pan and fry the dried fish and garlic cloves. Set them aside, add a little more oil to the same pan, and add diced onion and dried chilies. When the onion softens slightly, add turmeric powder, chili powder, and salt, and sauté until the spices are fragrant. Add the fried fish and garlic back in and cook over low heat for another 10–15 minutes, stirring well. Add split green chilies 2–3 minutes before taking off the heat."},{"@type":"HowToStep","text":"Serve hot with rice."}]}</script>
+
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
             <nav class="recipe-breadcrumb" aria-label="Breadcrumb">
@@ -308,14 +368,14 @@
     </nav>
                 </div>
             </div>
-        </main>
+
+                    </main>
     </article>
 
     <footer class="site-footer">
     <div class="container">
         <div class="site-footer-inner">
             <div class="site-footer-brand">
-                <p class="editorial-kicker">Cooking made easy</p>
                 <p class="site-footer-title">Easy Recipes</p>
                 <p class="site-footer-description">Cooking does not have to be difficult. If I can do it, so can you.</p>
             </div>
@@ -346,7 +406,7 @@
                         </li>
                                     </ul>
                 <p class="copyright">
-                    Copyright © Easy Recipes, 2026
+                    Copyright © Easy Recipes, 2027
                 </p>
             </div>
         </div>
@@ -456,6 +516,6 @@
         </div>
     </div>
 </div>
-        <script src="/assets/build/js/main-8HawI-Wc.js" type="module"></script>
+        <script src="/assets/build/js/main-DeiX4Exy.js" type="module"></script>
     </body>
 </html>

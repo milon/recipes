@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-search-index="/en/index.json">
     <head>
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var theme = stored === 'light' || stored === 'dark'
+                        ? stored
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (error) {}
+            })();
+        </script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -16,18 +27,18 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="Easy Recipes | Chicken Wrap">
         <meta itemprop="description" content="A recipe for a unique chicken wrap">
-        <!-- Twitter -->
+                <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Easy Recipes | Chicken Wrap">
         <meta name="twitter:description" content="A recipe for a unique chicken wrap">
-        <meta name="twitter:image" content="/assets/images/recipes/chicken-wrap.jpg" />
+        <meta name="twitter:image" content="https://recipes.milon.im/assets/images/recipes/chicken-wrap.jpg" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="https://recipes.milon.im/en/recipe/chicken-wrap">
         <meta property="og:title" content="Chicken Wrap | Easy Recipes">
         <meta property="og:description" content="A recipe for a unique chicken wrap">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="/assets/images/recipes/chicken-wrap.jpg" />
+        <meta property="og:image" content="https://recipes.milon.im/assets/images/recipes/chicken-wrap.jpg" />
         <meta property="og:locale" content="en_US">
                     <meta property="og:locale:alternate" content="bn_BD">
                 
@@ -43,7 +54,7 @@
                     imagesizes="(min-width: 1200px) 1110px, calc(100vw - 30px)"
                                 fetchpriority="high"
             >
-                <link rel="stylesheet" href="/assets/build/css/main-DQtJmRJ7.css">
+                <link rel="stylesheet" href="/assets/build/css/main-D1DLdIDE.css">
     </head>
     <body x-data="search()" @keydown.window.escape="closeModal()">
         <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -93,8 +104,30 @@
         </svg>
             <span class="search-open-label d-none d-lg-inline ml-1">Search</span>
 </button>
+            <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="Use dark theme"
+    data-label-light="Use light theme"
+    aria-label="Use dark theme"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
             <button class="navbar-toggler" type="button" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Open navigation menu">
-                <span>Menu</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm"  aria-hidden="true"  >
             <path d="M4 6h16" />
             <path d="M4 12h16" />
@@ -113,6 +146,31 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/en/contact">Contact</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="Use dark theme"
+    data-label-light="Use light theme"
+    aria-label="Use dark theme"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
                 </li>
                 <li class="nav-item d-none d-lg-flex align-items-center">
                     <a
@@ -155,6 +213,8 @@
 </nav>
 
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Chicken Wrap","description":"A recipe for a unique chicken wrap","image":["https://recipes.milon.im/assets/images/recipes/chicken-wrap.jpg"],"author":{"@type":"Person","name":"Milon"},"datePublished":"2020-05-18","url":"https://recipes.milon.im/en/recipe/chicken-wrap","inLanguage":"en","recipeCategory":"Snacks","keywords":"Snacks","recipeYield":"Serves 2","totalTime":"PT50M","recipeIngredient":["Boneless chicken (200 grams)","Chili powder (1 teaspoon)","Black pepper powder (1/2 teaspoon)","Ginger-garlic paste (1 teaspoon)","Tomato sauce (1 teaspoon)","Soy sauce (1 teaspoon)","All-purpose flour (1 cup)","Salt (to taste)","Oil (for deep-frying)"],"recipeInstructions":[{"@type":"HowToStep","text":"First, wash the chicken and cut it into small pieces. Marinate with chili powder, salt, black pepper powder, ginger-garlic paste, tomato sauce, and soy sauce for 30 minutes."},{"@type":"HowToStep","text":"Meanwhile, make a dough with flour, salt, and enough water. Roll it out and cut into long strips about 1.5 inches wide. Wrap each strip around a piece of chicken and secure with a toothpick. Deep-fry in hot oil until the chicken is fully cooked through. Serve hot."}]}</script>
+
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
             <nav class="recipe-breadcrumb" aria-label="Breadcrumb">
@@ -307,14 +367,139 @@
     </nav>
                 </div>
             </div>
-        </main>
+
+                            <section class="related-recipes" aria-labelledby="related-recipes-heading">
+                    <h2 id="related-recipes-heading" class="related-recipes-title">Related recipes</h2>
+                    <div class="recipe-grid recipe-grid--related">
+                                                    <article class="recipe-tile">
+            <a href="/en/recipe/hash-browns" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/hash-browns.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/hash-browns.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/en/category/snacks" class="recipe-tag">#Snacks</a>
+                    <a href="/en/category/american" class="recipe-tag">#American</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/en/recipe/hash-browns" class="recipe-tile-link">Hash Browns</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">A recipe for crispy homemade hash browns</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                Serves 2
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                25 min
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                                    <article class="recipe-tile">
+            <a href="/en/recipe/mera-pitha" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/mera-pitha.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/mera-pitha.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/en/category/snacks" class="recipe-tag">#Snacks</a>
+                    <a href="/en/category/desserts" class="recipe-tag">#Desserts</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/en/recipe/mera-pitha" class="recipe-tile-link">Mera Pitha</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">A recipe for mera pitha</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                Serves 6
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                50 min
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                                    <article class="recipe-tile">
+            <a href="/en/recipe/kolar-pitha" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/kolar-pitha.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/kolar-pitha.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/en/category/snacks" class="recipe-tag">#Snacks</a>
+                    <a href="/en/category/desserts" class="recipe-tag">#Desserts</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/en/recipe/kolar-pitha" class="recipe-tile-link">Banana Pitha</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">A recipe for banana pitha</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                Serves 6
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                40 min
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                            </div>
+                </section>
+                    </main>
     </article>
 
     <footer class="site-footer">
     <div class="container">
         <div class="site-footer-inner">
             <div class="site-footer-brand">
-                <p class="editorial-kicker">Cooking made easy</p>
                 <p class="site-footer-title">Easy Recipes</p>
                 <p class="site-footer-description">Cooking does not have to be difficult. If I can do it, so can you.</p>
             </div>
@@ -345,7 +530,7 @@
                         </li>
                                     </ul>
                 <p class="copyright">
-                    Copyright © Easy Recipes, 2026
+                    Copyright © Easy Recipes, 2027
                 </p>
             </div>
         </div>
@@ -455,6 +640,6 @@
         </div>
     </div>
 </div>
-        <script src="/assets/build/js/main-8HawI-Wc.js" type="module"></script>
+        <script src="/assets/build/js/main-DeiX4Exy.js" type="module"></script>
     </body>
 </html>

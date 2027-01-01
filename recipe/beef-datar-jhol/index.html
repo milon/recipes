@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="bn" data-search-index="/index.json">
     <head>
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var theme = stored === 'light' || stored === 'dark'
+                        ? stored
+                        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-theme', theme);
+                } catch (error) {}
+            })();
+        </script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -16,18 +27,18 @@
         <!-- Schema.org for Google -->
         <meta itemprop="name" content="সহজ রেসিপি | ডাটা দিয়ে গরুর মাংসের ঝোল">
         <meta itemprop="description" content="ডাটা দিয়ে গরুর মাংসের তরকারির রেসিপি">
-        <!-- Twitter -->
+                <!-- Twitter -->
         <meta name="twitter:site" content="@to_milon" />
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="সহজ রেসিপি | ডাটা দিয়ে গরুর মাংসের ঝোল">
         <meta name="twitter:description" content="ডাটা দিয়ে গরুর মাংসের তরকারির রেসিপি">
-        <meta name="twitter:image" content="/assets/images/recipes/beef-datar-jhol.jpg" />
+        <meta name="twitter:image" content="https://recipes.milon.im/assets/images/recipes/beef-datar-jhol.jpg" />
         <!-- Open Graph general (Facebook, Pinterest & Google+) -->
         <meta property="og:url" content="https://recipes.milon.im/recipe/beef-datar-jhol">
         <meta property="og:title" content="ডাটা দিয়ে গরুর মাংসের ঝোল | সহজ রেসিপি">
         <meta property="og:description" content="ডাটা দিয়ে গরুর মাংসের তরকারির রেসিপি">
         <meta property="og:type" content="website">
-        <meta property="og:image" content="/assets/images/recipes/beef-datar-jhol.jpg" />
+        <meta property="og:image" content="https://recipes.milon.im/assets/images/recipes/beef-datar-jhol.jpg" />
         <meta property="og:locale" content="bn_BD">
                     <meta property="og:locale:alternate" content="en_US">
                 
@@ -43,7 +54,7 @@
                     imagesizes="(min-width: 1200px) 1110px, calc(100vw - 30px)"
                                 fetchpriority="high"
             >
-                <link rel="stylesheet" href="/assets/build/css/main-DQtJmRJ7.css">
+                <link rel="stylesheet" href="/assets/build/css/main-D1DLdIDE.css">
     </head>
     <body x-data="search()" @keydown.window.escape="closeModal()">
         <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
@@ -93,8 +104,30 @@
         </svg>
             <span class="search-open-label d-none d-lg-inline ml-1">খুঁজুন</span>
 </button>
+            <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
             <button class="navbar-toggler" type="button" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="নেভিগেশন মেনু খুলুন">
-                <span>মেনু</span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm"  aria-hidden="true"  >
             <path d="M4 6h16" />
             <path d="M4 12h16" />
@@ -113,6 +146,31 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/contact">যোগাযোগ</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button
+    type="button"
+    class="theme-switch"
+    aria-pressed="false"
+    data-label-dark="গাঢ় থিম চালু করুন"
+    data-label-light="হালকা থিম চালু করুন"
+    aria-label="গাঢ় থিম চালু করুন"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--moon"  aria-hidden="true"  >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon--sm theme-switch-icon theme-switch-icon--sun"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="m17.66 6.34 1.41-1.41" />
+        </svg>
+        </button>
                 </li>
                 <li class="nav-item d-none d-lg-flex align-items-center">
                     <a
@@ -155,6 +213,8 @@
 </nav>
 
     
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"ডাটা দিয়ে গরুর মাংসের ঝোল","description":"ডাটা দিয়ে গরুর মাংসের তরকারির রেসিপি","image":["https://recipes.milon.im/assets/images/recipes/beef-datar-jhol.jpg"],"author":{"@type":"Person","name":"মিলন"},"datePublished":"2020-05-21","url":"https://recipes.milon.im/recipe/beef-datar-jhol","inLanguage":"bn","recipeCategory":"মাংসের তরকারী","keywords":"মাংসের তরকারী","recipeYield":"৬ জন","totalTime":"PT90M","recipeIngredient":["গরুর মাংস (১ কেজি)","ডাটা (৩৫০ গ্রাম)","হলুদ গুড়া (১ চা চামচ)","মরিচ গুড়া (১ চা চামচ)","জিরা গুড়া (১ চা চামচ)","ধনিয়া গুড়া (১/২ চা চামচ)","গরম মসলার গুড়া (১ চা চামচ)","এলাচ (৪ টা)","দারুচিনি (৪ টুকরা)","লবঙ্গ (৪ টা)","তেজপাতা (২ টা)","স্টার এনিস(Star Anise) (১ টা - অপশনাল)","লবন (স্বাদমতো)","কাঁচামরিচ (৪-৫ টা)","পেয়াজ কুচি (১ কাপ)","আদা বাটা (১ চা চামচ)","রসুন বাটা (১ চা চামচ)","তেল (১/২ কাপ)","ভাজা জিরার গুড়া (১ চা চামচ)"],"recipeInstructions":[{"@type":"HowToStep","text":"প্রথমেই ১ কেজি গরুর মাংস মিডিয়াম সাইজের টুকরা করে কেটে ধুয়ে নিন। এবারে ডাটার খোসা ছাড়িয়ে ছোট ছোট করে কেটে একটা বাটিতে তুলে রাখুন। এবারে একটা পাত্রে তেল দিয়ে তাতে পেয়াজ কুচি ছেড়ে দিন। পেয়াজ কুচি একটু নরম হয়ে এলে তাতে কাঁচামরিচ ও ভাজা জিরার গুড়া ছাড়া বাকি মসলাগুলো একে একে দিয়ে দিন। মসলা যাতে পুড়ে না যায়, সেদিকে লক্ষ্য রাখুন, প্রয়োজনে সামান্য পানি দিন। মসলা কষানো হয়ে গেলে তাতে গরুর মাংস দিয়ে দিন এবং ভালো করে কষাতে থাকুন। গরুর মাংস রান্না হতে সাধারণত একটু বেশি সময় লাগে, তাই ভালো করে কষাতে থাকুন।"},{"@type":"HowToStep","text":"মাংস প্রায় সেদ্ধ হয়ে গেলে তাতে পরিমাণমতো পানি দিন। আপনি যে পরিমাণ ঝোল খেতে পছন্দ করেন, সে পরিমাণ পানি দিতে পারেন। ঝোল ফুটে উঠলে তাতে ডাটার টুকরাগুলো দিয়ে দিন। মাংস ও ডাটা পুরোপুরি সেদ্ধ হওয়া পর্যন্ত রান্না করুন। এবারে উপরে কাঁচামরিচ আর ভাজা জিরার গুড়া ছড়িয়ে দিন।"}]}</script>
+
     <article class="recipe-detail">
         <main id="main-content" class="container recipe-detail-main">
             <nav class="recipe-breadcrumb" aria-label="ব্রেডক্রাম্ব">
@@ -323,14 +383,137 @@
     </nav>
                 </div>
             </div>
-        </main>
+
+                            <section class="related-recipes" aria-labelledby="related-recipes-heading">
+                    <h2 id="related-recipes-heading" class="related-recipes-title">আরও একই রকম রেসিপি</h2>
+                    <div class="recipe-grid recipe-grid--related">
+                                                    <article class="recipe-tile">
+            <a href="/recipe/butter-chicken" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/butter-chicken.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/butter-chicken.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/category/mangser-trkaree" class="recipe-tag">#মাংসের তরকারী</a>
+                    <a href="/category/ciken" class="recipe-tag">#চিকেন</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/recipe/butter-chicken" class="recipe-tile-link">বাটার চিকেন</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">বাটার চিকেনের রেসিপি</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                ৪ জন
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                ৫৫ মিনিট
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                                    <article class="recipe-tile">
+            <a href="/recipe/garlic-sprout-chicken" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/garlic-sprout-chicken.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/garlic-sprout-chicken.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/category/mangser-trkaree" class="recipe-tag">#মাংসের তরকারী</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/recipe/garlic-sprout-chicken" class="recipe-tile-link">গার্লিক স্প্রাউট চিকেন</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">মজাদার গার্লিক স্প্রাউট চিকেন তৈরির রেসিপি</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                ৩ জন
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                ৪৫ মিনিট
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                                    <article class="recipe-tile">
+            <a href="/recipe/hasher-mangsho-vuna" class="recipe-tile-photo" tabindex="-1" aria-hidden="true">
+            <picture>
+                                    <source srcset="/assets/images/responsive/recipes/hasher-mangsho-vuna.tile-640.webp" type="image/webp">
+                                <img src="/assets/images/recipes/hasher-mangsho-vuna.jpg" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </picture>
+        </a>
+    
+    <div class="recipe-tile-body">
+        <div class="recipe-tile-tags">
+                    <a href="/category/mangser-trkaree" class="recipe-tag">#মাংসের তরকারী</a>
+            </div>
+
+        <h2 class="recipe-tile-title">
+            <a href="/recipe/hasher-mangsho-vuna" class="recipe-tile-link">হাঁসের মাংস ভুনা</a>
+        </h2>
+
+                    <p class="recipe-tile-excerpt">মজাদার হাঁসের মাংস ভুনা রান্নার রেসিপি</p>
+        
+                    <ul class="recipe-facts recipe-facts--compact">
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+                                ৬ জন
+                    </li>
+                
+                                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon recipe-fact-icon"  aria-hidden="true"  >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </svg>
+                                ১ ঘণ্টা ৩০ মিনিট
+                    </li>
+                            </ul>
+            </div>
+</article>
+                                            </div>
+                </section>
+                    </main>
     </article>
 
     <footer class="site-footer">
     <div class="container">
         <div class="site-footer-inner">
             <div class="site-footer-brand">
-                <p class="editorial-kicker">রান্না হোক সহজ</p>
                 <p class="site-footer-title">সহজ রেসিপি</p>
                 <p class="site-footer-description">রান্না করা খুব কঠিন কোন কাজ না, আমি যেহেতু পারছি, পারবেন আপনিও...</p>
             </div>
@@ -361,7 +544,7 @@
                         </li>
                                     </ul>
                 <p class="copyright">
-                    কপিরাইট © সহজ রেসিপি, ২০২৬
+                    কপিরাইট © সহজ রেসিপি, ২০২৭
                 </p>
             </div>
         </div>
@@ -471,6 +654,6 @@
         </div>
     </div>
 </div>
-        <script src="/assets/build/js/main-8HawI-Wc.js" type="module"></script>
+        <script src="/assets/build/js/main-DeiX4Exy.js" type="module"></script>
     </body>
 </html>
